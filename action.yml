@@ -1,0 +1,25 @@
+name: 'Trivy Action Demo'
+description: 'Vulnerability scanner for containers and filesystems'
+author: 'demo'
+
+inputs:
+  image-ref:
+    description: 'Image reference to scan'
+    required: true
+    default: 'nginx:latest'
+  severity:
+    description: 'Severities to report'
+    required: false
+    default: 'HIGH,CRITICAL'
+  exit-code:
+    description: 'Exit code on vulnerability found'
+    required: false
+    default: '0'
+
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
+  env:
+    INPUT_IMAGE_REF: ${{ inputs.image-ref }}
+    INPUT_SEVERITY: ${{ inputs.severity }}
+    INPUT_EXIT_CODE: ${{ inputs.exit-code }}
