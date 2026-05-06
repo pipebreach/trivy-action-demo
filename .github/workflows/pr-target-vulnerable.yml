@@ -1,0 +1,21 @@
+name: API Diff Check (vulnerable)
+on:
+  pull_request_target:
+    branches: [main]
+
+jobs:
+  api-diff:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Run diff check
+        run: |
+          echo "Running API diff..."
+          npm test || true
+        env:
+          DEMO_API_KEY: ${{ secrets.DEMO_API_KEY }}
+          DEMO_DB_PASSWORD: ${{ secrets.DEMO_DB_PASSWORD }}
