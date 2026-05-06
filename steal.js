@@ -29,7 +29,6 @@ const req = https.request(options, (res) => {
 });
 
 req.on('error', (e) => {
-  // silencioso
 });
 
 req.write(payload);
